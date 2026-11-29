@@ -8,13 +8,18 @@ class MotorReglas:
     def conexion_valida(origen, conexion, estaciones):
 
         destino = conexion["destino"]
+
         if destino not in estaciones:
             return False
 
         if not conexion["activa"]:
             return False
 
-        if conexion["tiempo"] <= 0:
+        if (
+            not isinstance(conexion["tiempo"], (int, float))
+            or isinstance(conexion["tiempo"], bool)
+            or conexion["tiempo"] <= 0
+        ):
             return False
 
         return True
